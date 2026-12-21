@@ -1,1 +1,8 @@
 .orca/
+drive-client.json
+drive-credentials.json
+client_secret*.json
+words.txt
+drive-conflict.txt
+drive-last-sync*
+*.zip

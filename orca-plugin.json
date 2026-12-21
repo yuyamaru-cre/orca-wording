@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "wording",
   "name": "禁止語",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "禁止語と置換先を編集します。",
   "engines": { "orca": ">=1.4.246" },
   "execution": "trusted-worker",

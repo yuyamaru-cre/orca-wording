@@ -1,9 +1,29 @@
 # 禁止語
 
-An Orca sidebar panel for editing Japanese wording preferences shared by Claude Code and Codex.
+Orca のサイドバーから禁止語を編集します。1行に1語、置換先がある場合は「禁止語 → 置換先」と入力します。
 
-Enter one expression per line. Optionally write `expression → alternative`. Choose **保存** to save or **再読込** to reload the file from disk.
+## 配布について
 
-The worker reads and writes `~/.config/ai-wording/words.txt` on the Orca host. It runs with your account's permissions. The list stays outside the repository.
+公開ソースに OAuth の設定や個人の認証情報は含みません。以下はアプリ用の設定を同梱した非公開リポジトリから導入する場合の手順です。
 
-The panel edits the file only. To apply preferences to replies, configure a separate UserPromptSubmit hook to read the file for each prompt. The contents then become part of the model input.
+## 別の PC で使う
+
+1. 非公開リポジトリを読める GitHub アカウントで Git を利用できる状態にします。
+2. Orca のプラグイン設定から設定を同梱した非公開リポジトリをインストールします。
+3. 「禁止語」で「Google Drive にログイン」を選び、同期元と同じ Google アカウントを許可します。
+
+アプリ用の OAuth 設定は非公開配布物に含まれます。リポジトリや配布物は公開しないでください。
+利用者の更新用トークンは端末内の ~/.config/ai-wording/drive-credentials.json に保存します。
+接続解除でこの端末の認証情報を削除し、ローカル保存に戻ります。Drive 側のデータは残ります。
+
+## 同期
+
+同期先は Drive のアプリ専用領域です。ログイン、保存、再読込の際と、プラグインのワーカーが動作している間は約1分ごとに同期します。
+初回は端末が空ならクラウドから取得し、クラウドにファイルがないときは現在の端末の内容を送信します。
+アカウントを切り替える際も現在の端末の禁止語を使います。
+競合時は自動上書きを止めます。端末の words.txt と drive-conflict.txt に退避したクラウドの内容を比較し、
+必要な編集を控えてからクラウドと同じ内容を保存し、同期成功後に編集を反映してください。
+オフラインでは端末に保存し、次の同期で再試行します。
+
+以前の dotfiles に含まれていた常駐同期処理を使用している PC は、先にその処理を停止してください。
+AI の応答への適用には words.txt を読む UserPromptSubmit フックが別途必要です。
